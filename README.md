@@ -91,7 +91,9 @@ verificable.
 ## Si necesitas esto en JSON
 
 [PlacApi](https://placapi.com) resuelve estas consultas por API REST, sin captchas.
-Especificación: [placapi-openapi](https://github.com/pipe0919/placapi-openapi).
+Especificación: [placapi-openapi](https://github.com/placapi/placapi-openapi) · clientes para
+[Node.js](https://github.com/placapi/placapi-node) y [Python](https://github.com/placapi/placapi-python) ·
+[servidor MCP](https://github.com/placapi/placapi-mcp) para usarlo desde Claude, Cursor u otro agente de IA.
 
 ## Licencia
 
