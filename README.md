@@ -22,18 +22,17 @@ las fuentes oficiales.
 
 ## Diez cosas que casi todo el mundo publica mal
 
-**1. El RUNT no entrega la ficha solo con la placa.**
-Exige placa **y** documento del propietario. No es un obstáculo técnico: es control de
-privacidad. Cualquier servicio que prometa "placa → nombre y cédula del dueño" está saltándose
-ese control, y eso es zona gris de la Ley 1581 de 2012 (Habeas Data).
+**1. La ficha del RUNT y el informe combinado tienen alcances distintos.**
+En PlacApi, [consulta](https://placapi.com/api-runt-colombia) devuelve la ficha del vehículo con SOAT y tecnomecánica.
+[Consulta completa](https://placapi.com/api-consulta-full-colombia) agrega, entre otras fuentes, multas del SIMIT, impuestos y avalúo FASECOLDA.
+Ambas requieren la placa y el documento del propietario.
 
-**2. Pero el SOAT suelto sí se consulta solo con placa.**
-El portal público del RUNT tiene una consulta ciudadana específica de SOAT que no pide el
-documento. Son dos consultas distintas del mismo portal.
+**2. ¿Qué se obtiene con la placa sola?**
+La [ficha por placa de PlacApi](https://placapi.com/docs/consulta-placa) incluye características técnicas, SOAT y tecnomecánica.
+No identifica al propietario. Las [multas del SIMIT](https://placapi.com/api-simit-colombia) se consultan por separado.
 
-**3. Un vehículo nuevo sin tecnomecánica no está "vencido": está exento.**
-La exención es de **2 años para particulares** y **1 año para servicio público**, contados desde
-la matrícula. Mostrar "vencida" en un carro de 6 meses es un error de lectura, no de la fuente.
+**3. Una revisión tecnomecánica sin registros requiere contexto.**
+El campo opcional [estadoTecnoMecanica](https://placapi.com/api-tecnomecanica-colombia) distingue si la revisión todavía no aplica, si no hay registro o si ya existe una revisión.
 
 **4. "No registra antecedentes" es un dato, no una consulta vacía.**
 Es exactamente el dato que se fue a buscar. Cualquier servicio serio lo cobra igual.
@@ -61,9 +60,11 @@ placas de moto.
 **9. Barranquilla y Neiva no tienen pico y placa general para particulares.**
 Aparecen en muchas listas por inercia. Al cierre de esta revisión no había medida vigente.
 
-**10. La guía de valores de FASECOLDA no cubre los modelos más nuevos.**
-La consulta por VIN no resuelve vehículos de 2025 en adelante. Para esos hay que ir por
-marca → línea → versión.
+**10. El código FASECOLDA identifica una versión de vehículo.**
+Para [obtener el código FASECOLDA por placa](https://placapi.com/api-fasecolda-colombia),
+PlacApi recibe la placa y el documento del propietario en `POST /api/avaluo`.
+Si ya tienes el código de ocho dígitos, puedes [consultar el avalúo por código](https://placapi.com/api-avaluo-por-codigo-fasecolda)
+con `POST /api/avaluo-por-codigo`, sin enviar la placa.
 
 ## Códigos de respuesta que vas a encontrar
 
